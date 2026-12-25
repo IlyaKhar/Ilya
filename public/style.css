@@ -1,0 +1,57 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f3f6fb; color: #172541; font: 16px/1.45 'Segoe UI', Arial, sans-serif }
+button, input, select { font: inherit; border-radius: 8px; padding: 11px 16px }
+button { border: 0; background: #234edb; color: white; cursor: pointer; font-weight: 600 }
+button:hover { filter: brightness(.9) }
+.light { color: #304568; background: #e6ecf6 }
+input, select { background: white; color: inherit; border: 1px solid #bec9da; min-width: 0 }
+:focus-visible { outline: 3px solid #88acff; outline-offset: 2px }
+label, form { display: grid; gap: 7px }
+label { font-size: 15px; font-weight: 600 }
+input, select { font-weight: 400; font-size: 16px }
+form { gap: 21px }
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -.035em }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: -.03em }
+.brand:before { content: ''; width: 24px; height: 24px; background: linear-gradient(90deg,currentColor 42%, transparent 42% 58%, currentColor 58%); transform: skew(-20deg); flex: none }
+#welcome { width: min(840px, 92%); margin: max(24px, 50vh - 240px) auto; background: white; display: grid; grid-template-columns: 46% 54%; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 70px #19397b14 }
+aside { padding: 36px; color: white; background-color: #234edb; background-image: linear-gradient(#ffffff12 1px, transparent 1px),linear-gradient(90deg,#ffffff12 1px, transparent 1px); background-size: 32px 32px }
+.paper { width: 156px; height: 190px; margin: 92px auto 42px; transform: rotate(-12deg); background: white; border-radius: 10px; box-shadow: 13px 15px #afc8ff, 26px 30px #759bff; color: #234edb; padding: 16px 24px; font: bold 60px Arial }
+.paper:after { content: ''; display: block; width: 100%; height: 9px; background: #c9d8fa; box-shadow: 0 23px #c9d8fa, 0 46px #c9d8fa }
+#loginForm { padding: 72px 13% 40px }
+#loginForm button { margin-top: 6px }
+#error { color: #b62030; min-height: 23px }
+header, .row, .filters { display: flex; gap: 16px; align-items: center; flex-wrap: wrap }
+header { background: white; padding: 20px max(5%, 50% - 560px); border-bottom: 1px solid #dfe6f2 }
+header .brand { margin-right: auto; color: #234edb }
+#account { font-size: 14px }
+section { width: min(1120px,90%); margin: 48px auto }
+.row { justify-content: space-between }
+.filters { margin: 32px 0 22px; align-items: end }
+.filters label { min-width: 185px; flex: 0 1 auto }
+.scroll { overflow: auto; border: 1px solid #dfe6f2; border-radius: 12px; background: white }
+table { width: 100%; text-align: left; border-collapse: collapse; white-space: nowrap; font-size: 15px }
+th { background: #eaf0fa; color: #465777; font-size: 14px }
+td, th { padding: 16px }
+td { border-top: 1px solid #e6ecf6 }
+td:nth-child(2) { white-space: normal; min-width: 175px; overflow-wrap: anywhere; font-weight: 600 }
+td:first-child { color: #657693 }
+td button { padding: 6px; background: transparent; color: #234edb; font-size: 14px }
+td button:hover { text-decoration: underline }
+td button:last-child { color: #ae3445 }
+.badge { display: inline-block; font-size: 14px; padding: 4px 11px; border-radius: 6px; background: #e7efff; color: #214abd }
+.s1 { background: #fff1ce; color: #865005 }
+.s2 { background: #d7f6e8; color: #146342 }
+#empty { text-align: center; padding: 20px }
+dialog { width: min(440px,94%); border: none; border-radius: 16px; padding: 30px; color: inherit }
+dialog::backdrop { background: #11254e75 }
+@media (max-width: 720px) {
+  #welcome { display: block; max-width: 440px; margin-top: 8vh }
+  .paper { display: none }
+  aside, #loginForm { padding: 26px }
+  header .brand { width: 100% }
+  #account { margin-right: auto }
+  .filters label { flex: 1 }
+  section { margin-top: 24px }
+  h1 { font-size: 27px }
+}

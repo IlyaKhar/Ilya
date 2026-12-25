@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="welcome" hidden>
+    <aside><strong class="brand"></strong><div class="paper" aria-hidden="true">✓</div></aside>
+    <form id="loginForm">
+      <h1>Вход в систему</h1>
+      <label>Логин<input id="login" autocomplete="username" required></label>
+      <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+      <button>Войти</button>
+      <span id="error" role="alert"></span>
+    </form>
+  </main>
+  <main id="board" hidden>
+    <header>
+      <strong class="brand"></strong>
+      <div id="account"></div>
+      <button class="light" id="logout">Выйти</button>
+    </header>
+    <section>
+      <div class="row"><h1 id="heading"></h1><button id="add" hidden>＋ Добавить</button></div>
+      <div class="filters">
+        <label>Статус<select id="statusFilter"><option value="">Все статусы</option></select></label>
+        <label id="byPerson" hidden><span class="person"></span><select id="personFilter"><option value="">Все</option></select></label>
+        <button id="clear" class="light">Сбросить</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>№</th><th class="title"></th><th class="person"></th><th>Статус</th><th id="actions" hidden>Действия</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+        <p id="empty" hidden>Записей нет. Попробуйте изменить фильтры.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor">
+    <form id="itemForm">
+      <h2 id="caption"></h2>
+      <label><span class="title"></span><input id="title" required maxlength="150"></label>
+      <label><span class="person"></span><select id="person" required></select></label>
+      <label>Статус<select id="status" required></select></label>
+      <div class="row"><button id="cancel" class="light" type="button">Отмена</button><button>Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

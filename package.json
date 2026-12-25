@@ -1,0 +1,1 @@
+{"name":"exam-template","version":"1.0.0","private":true,"scripts":{"start":"node server.js","setup":"node setup.js"},"dependencies":{"express":"^5.2.1","express-session":"^1.19.0","pg":"^8.23.1"}}
