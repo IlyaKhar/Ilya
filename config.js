@@ -4,15 +4,15 @@ exports.db = {
   port: process.env.PGPORT || 5432,
   user: process.env.PGUSER || 'postgres',
   password: process.env.PGPASSWORD || 'postgres',
-  database: process.env.PGDATABASE || 'Проектное агентство'
+  database: process.env.PGDATABASE || 'Парк аттракционов'
 }
 
-// Здесь меняется тема. Порядок статусов соответствует номерам в базе с нуля.
 exports.theme = {
-  name: 'Проектное агентство',
-  list: 'Задачи',
+  name: 'Парк аттракционов',
+  list: 'Аттракционы',
   title: 'Название',
-  person: 'Исполнитель',
-  roles: { manager: 'Менеджер', worker: 'Исполнитель' },
-  statuses: ['Новая', 'В работе', 'Завершена']
+  person: 'Ответственный',
+  roles: { admin: 'Администратор', worker: 'Сотрудник' },
+  types: ['Семейный', 'Экстремальный'],
+  statuses: ['Работает', 'Ремонт']
 }

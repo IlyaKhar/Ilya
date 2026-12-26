@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-let theme, manager, editing
+let theme, admin, editing
 
 async function api(url, data, method = 'POST') {
   const response = await fetch('/api/' + url, data ? {
@@ -39,18 +39,21 @@ async function start() {
     $('welcome').hidden = false
     return
   }
-  manager = user.role === 'manager'
+  admin = user.role === 'admin'
   $('board').hidden = false
   $('account').textContent = user.name + ' · ' + theme.roles[user.role]
   $('heading').textContent = theme.list
   theme.statuses.forEach((name, id) => {
-    $('statusFilter').add(new Option(name, id))
+
     $('status').add(new Option(name, id))
   })
-  if (manager) {
-    for (const id of ['byPerson', 'add', 'actions']) $(id).hidden = false
+  theme.types.forEach(name => {
+    $('typeFilter').add(new Option(name, name))
+    $('kind').add(new Option(name, name))
+  })
+  if (admin) {
+    for (const id of ['repairLabel', 'add', 'actions']) $(id).hidden = false
     for (const person of await api('people')) {
-      $('personFilter').add(new Option(person.name, person.id))
       $('person').add(new Option(person.name, person.id))
     }
   }
@@ -61,20 +64,22 @@ let request = 0
 async function showItems() {
   const current = ++request
   const query = new URLSearchParams()
-  if ($('statusFilter').value) query.set('status', $('statusFilter').value)
-  if (manager && $('personFilter').value) query.set('person', $('personFilter').value)
+  if ($('typeFilter').value) query.set('kind', $('typeFilter').value)
+  if ($('timeFilter').value) query.set('time', $('timeFilter').value)
+  if (admin && $('repair').checked) query.set('repair', '1')
   const items = await api('items?' + query)
   if (current !== request) return
   $('list').replaceChildren()
   $('empty').hidden = items.length > 0
   for (const item of items) {
     const row = $('list').insertRow()
-    for (const value of [item.id, item.title, item.name]) row.insertCell().textContent = value
+    for (const value of [item.id, item.title, item.kind, item.age + '+', item.opens.slice(0,5) + '–' + item.closes.slice(0,5)]) row.insertCell().textContent = value
     const badge = document.createElement('span')
     badge.textContent = theme.statuses[item.status]
     badge.className = 'badge s' + item.status
     row.insertCell().append(badge)
-    if (!manager) continue
+    row.insertCell().textContent = item.name
+    if (!admin) continue
     const actions = row.insertCell()
     const edit = document.createElement('button')
     edit.textContent = 'Изменить'
@@ -84,24 +89,38 @@ async function showItems() {
     remove.onclick = async () => {
       if (!confirm('Удалить «' + item.title + '»?')) return
       await api('items/' + item.id, {}, 'DELETE')
+      $('notice').textContent = 'Аттракцион удалён'
       await showItems()
     }
     actions.append(edit, remove)
   }
 }
-$('statusFilter').onchange = $('personFilter').onchange = showItems
+for (const id of ['typeFilter', 'timeFilter', 'repair']) {
+  $(id).onchange = () => {
+    $('notice').textContent = ''
+    return showItems()
+  }
+}
 function resetFilters() {
-  $('statusFilter').value = $('personFilter').value = ''
+  $('typeFilter').value = $('timeFilter').value = ''
+  $('repair').checked = false
   return showItems()
 }
-$('clear').onclick = resetFilters
+$('clear').onclick = () => {
+  $('notice').textContent = ''
+  return resetFilters()
+}
 
 function openEditor(item) {
   editing = item?.id ?? null
-  $('caption').textContent = item ? 'Редактирование' : 'Новая запись'
+  $('caption').textContent = item ? 'Изменить аттракцион' : 'Новый аттракцион'
   $('title').value = item?.title ?? ''
-  $('person').value = item?.person_id ?? ($('personFilter').value || $('person').options[0]?.value)
-  $('status').value = item?.status ?? ($('statusFilter').value || 0)
+  $('kind').value = item?.kind ?? ($('typeFilter').value || theme.types[0])
+  $('age').value = item?.age ?? 0
+  $('opens').value = item?.opens.slice(0,5) ?? '10:00'
+  $('closes').value = item?.closes.slice(0,5) ?? '20:00'
+  $('person').value = item?.person_id ?? $('person').options[0]?.value
+  $('status').value = item?.status ?? Number($('repair').checked)
   $('editor').showModal()
 }
 $('add').onclick = () => openEditor()
@@ -110,9 +129,12 @@ $('itemForm').onsubmit = async event => {
   event.preventDefault()
   await api('items', {
     id: editing, title: $('title').value,
+    kind: $('kind').value, age: Number($('age').value),
+    opens: $('opens').value, closes: $('closes').value,
     person: Number($('person').value), status: Number($('status').value)
   })
   $('editor').close()
+  $('notice').textContent = editing ? 'Изменения сохранены' : 'Аттракцион добавлен'
   await resetFilters()
 }
 start()
